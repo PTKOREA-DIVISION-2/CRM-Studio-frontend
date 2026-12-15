@@ -21,6 +21,15 @@ pnpm dev        # http://localhost:3000, 로그인하지 않았으면 /login으�
 | `API_ORIGIN` | `http://127.0.0.1:8000` | `/api/*`를 넘길 백엔드 주소 (`next.config.ts` rewrite) |
 | `NEXT_PUBLIC_BASE_PATH` | (빈 값) | 배포 경로. 운영은 `/park`. 빌드에 들어가므로 바꾸면 다시 빌드한다 |
 
+## 커밋 전 비밀값 검사
+
+레포가 public이라 비밀값은 올라가기 전에 막는다. 처음 한 번 설치하면 커밋할 때마다 gitleaks가 스테이징된 내용을 검사한다.
+
+```bash
+brew install gitleaks
+git config core.hooksPath .githooks
+```
+
 ## 명령
 
 | 명령 | 하는 일 |
