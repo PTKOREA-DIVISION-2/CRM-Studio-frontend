@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import process from "node:process";
 
 const input = JSON.parse(readFileSync(0, "utf8"));
 const path = input.tool_input?.file_path ?? "";
