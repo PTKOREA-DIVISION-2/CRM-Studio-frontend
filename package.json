@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "api": "orval",
+    "api:pull": "curl -fsSL \"https://raw.githubusercontent.com/PTKOREA-DIVISION-2/CRM-Studio-backend/${OPENAPI_REF:-main}/openapi.json\" -o openapi.json && orval",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . && steiger ./src",
     "test": "vitest run"

@@ -4,3 +4,7 @@ out/
 coverage/
 next-env.d.ts
 *.tsbuildinfo
+
+.env*
+!.env.example
+.DS_Store

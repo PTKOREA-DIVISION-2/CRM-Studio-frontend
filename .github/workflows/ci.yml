@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: 생성 코드가 openapi.json과 같은지
+        run: pnpm api && git diff --exit-code -- src/shared/api/generated
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  openapi-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: 백엔드 main의 openapi.json과 같은지
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/PTKOREA-DIVISION-2/CRM-Studio-backend/main/openapi.json -o "$RUNNER_TEMP/openapi.json"
+          if ! cmp -s openapi.json "$RUNNER_TEMP/openapi.json"; then
+            echo "::warning file=openapi.json::백엔드 main의 openapi.json과 다릅니다. 백엔드가 합쳐졌다면 pnpm api:pull로 받으세요."
+          fi
